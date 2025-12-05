@@ -20,9 +20,12 @@ const MathGenerator = {
                 break;
 
             case 'multiplication':
-                num1 = this.randomInt(1, 10);
-                num2 = this.randomInt(1, 10);
-                answer = num1 * num2;
+                // Limit to answers under 30
+                do {
+                    num1 = this.randomInt(2, 6);
+                    num2 = this.randomInt(2, 6);
+                    answer = num1 * num2;
+                } while (answer >= 30);
                 question = `${num1} × ${num2} = ?`;
                 break;
 

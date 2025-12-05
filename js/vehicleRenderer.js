@@ -74,16 +74,17 @@ const VehicleRenderer = {
         // Wheels
         const wheelY = type === 'Monster Truck' ? 105 : 110;
         const wheelRadius = type === 'Monster Truck' ? 20 : 15;
+        const wheelColor = vehicle.wheelColor || '#444';
 
         svg += `
             <!-- Front wheel -->
             <circle cx="90" cy="${wheelY}" r="${wheelRadius}" fill="#222" stroke="#000" stroke-width="2"/>
-            <circle cx="90" cy="${wheelY}" r="${wheelRadius - 5}" fill="#444" stroke="#000" stroke-width="1"/>
+            <circle cx="90" cy="${wheelY}" r="${wheelRadius - 5}" fill="${wheelColor}" stroke="#000" stroke-width="1"/>
             <circle cx="90" cy="${wheelY}" r="3" fill="#888"/>
             
             <!-- Back wheel -->
             <circle cx="210" cy="${wheelY}" r="${wheelRadius}" fill="#222" stroke="#000" stroke-width="2"/>
-            <circle cx="210" cy="${wheelY}" r="${wheelRadius - 5}" fill="#444" stroke="#000" stroke-width="1"/>
+            <circle cx="210" cy="${wheelY}" r="${wheelRadius - 5}" fill="${wheelColor}" stroke="#000" stroke-width="1"/>
             <circle cx="210" cy="${wheelY}" r="3" fill="#888"/>
         `;
 

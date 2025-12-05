@@ -32,13 +32,15 @@ const App = {
             ]
         },
         {
-            question: "How fast should your vehicle be? (1-10)",
-            property: "speed",
+            question: "What color should your wheels be?",
+            property: "wheelColor",
             options: [
-                { label: "5 - Medium", value: 5 },
-                { label: "7 - Fast", value: 7 },
-                { label: "10 - Super Fast!", value: 10 },
-                { label: "3 - Slow & Steady", value: 3 }
+                { label: "White", value: "#ffffff" },
+                { label: "Black", value: "#000000" },
+                { label: "Yellow", value: "#ffd700" },
+                { label: "Blue", value: "#3742fa" },
+                { label: "Purple", value: "#a55eea" },
+                { label: "Orange", value: "#ffa502" }
             ]
         },
         {
@@ -143,7 +145,7 @@ const App = {
 
             // Show customization after a short delay
             setTimeout(() => {
-                if (this.correctAnswers < 5) {
+                if (this.correctAnswers <= 5) {
                     this.showCustomization();
                 } else {
                     this.showVehicleComplete();
@@ -180,6 +182,16 @@ const App = {
             const btn = document.createElement('button');
             btn.className = 'custom-option';
             btn.textContent = option.label;
+
+            // Add colored background for color-related properties
+            if (question.property === 'color' || question.property === 'wheelColor') {
+                btn.style.background = option.value;
+                btn.style.borderColor = option.value;
+                // Adjust text color for better contrast
+                const isLight = this.isLightColor(option.value);
+                btn.style.color = isLight ? '#000' : '#fff';
+            }
+
             btn.addEventListener('click', () => {
                 this.selectCustomization(question.property, option.value);
             });
@@ -198,8 +210,13 @@ const App = {
         // Update vehicle preview
         this.updateVehiclePreview();
 
-        // Generate next problem
-        this.generateNewProblem();
+        // Check if all customizations are done
+        if (this.customizationStep >= this.customizationQuestions.length) {
+            this.showVehicleComplete();
+        } else {
+            // Generate next problem
+            this.generateNewProblem();
+        }
     },
 
     updateVehiclePreview() {
@@ -216,9 +233,10 @@ const App = {
     },
 
     addVehicleToGarage() {
-        // Add topic to vehicle
+        // Add topic to vehicle and set default speed
         this.currentVehicle.topic = this.currentTopic;
         this.currentVehicle.name = `${this.currentVehicle.type} #${Date.now().toString().slice(-4)}`;
+        this.currentVehicle.speed = this.currentVehicle.speed || 7; // Default speed if not set
 
         VehicleStorage.saveVehicle(this.currentVehicle);
 
@@ -277,8 +295,8 @@ const App = {
                     <span>${vehicle.type}</span>
                 </div>
                 <div class="vehicle-stat">
-                    <span>Speed:</span>
-                    <span>${vehicle.speed}/10</span>
+                    <span>Wheel Color:</span>
+                    <span style="color: ${vehicle.wheelColor || '#444'}">●</span>
                 </div>
                 <div class="vehicle-stat">
                     <span>Spoiler:</span>
@@ -411,10 +429,13 @@ const App = {
 
         // Animate one step of the race
         const animateStep = () => {
-            // Add speed variation for excitement
+            // Add larger speed variation for exciting, unpredictable races
             raceState.forEach(racer => {
-                const variation = (Math.random() - 0.5) * 2; // -1 to +1
-                racer.currentSpeed = Math.max(1, Math.min(10, racer.baseSpeed + variation));
+                // Increased variation for more excitement (±1.5 instead of ±0.3)
+                const variation = (Math.random() - 0.5) * 3; // -1.5 to +1.5
+                // Keep base speed normalization but allow more variation
+                const normalizedSpeed = 7 + (racer.baseSpeed - 7) * 0.3;
+                racer.currentSpeed = Math.max(1, Math.min(10, normalizedSpeed + variation));
 
                 // Move vehicle based on current speed
                 const moveDistance = racer.currentSpeed * 0.5;
@@ -513,7 +534,6 @@ const App = {
 
             item.innerHTML = `
                 <span>${medal} ${index + 1}. ${result.vehicle.name}</span>
-                <span>Speed: ${result.vehicle.speed}/10</span>
             `;
 
             resultsList.appendChild(item);
@@ -529,6 +549,20 @@ const App = {
         if (vehicles.length > 0) {
             garageBtn.textContent = `🏠 View Garage (${vehicles.length})`;
         }
+    },
+
+    // Helper function to determine if a color is light (for text contrast)
+    isLightColor(hexColor) {
+        // Convert hex to RGB
+        const hex = hexColor.replace('#', '');
+        const r = parseInt(hex.substr(0, 2), 16);
+        const g = parseInt(hex.substr(2, 2), 16);
+        const b = parseInt(hex.substr(4, 2), 16);
+
+        // Calculate luminance
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+        return luminance > 0.5;
     }
 };
 
