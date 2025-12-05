@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn math through fun vehicle building and racing! Practice addition, subtraction, and multiplication.">
+    <title>Math Racing Game - Learn Math by Building Vehicles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Topic Selection Screen -->
+        <div id="topic-screen" class="screen active">
+            <div class="container">
+                <h1 class="main-title">🏎️ Math Racing Game</h1>
+                <p class="subtitle">Choose a math topic to start building your dream vehicle!</p>
+                <div class="topic-grid">
+                    <div class="topic-card" data-topic="addition">
+                        <div class="topic-icon">➕</div>
+                        <h2>Addition</h2>
+                        <p>Add numbers together</p>
+                    </div>
+                    <div class="topic-card" data-topic="subtraction">
+                        <div class="topic-icon">➖</div>
+                        <h2>Subtraction</h2>
+                        <p>Take numbers away</p>
+                    </div>
+                    <div class="topic-card" data-topic="multiplication">
+                        <div class="topic-icon">✖️</div>
+                        <h2>Multiplication</h2>
+                        <p>Multiply numbers</p>
+                    </div>
+                </div>
+                <button id="garage-btn" class="secondary-btn">🏠 View Garage</button>
+            </div>
+        </div>
+
+        <!-- Practice Screen -->
+        <div id="practice-screen" class="screen">
+            <div class="container">
+                <div class="header-bar">
+                    <button id="back-btn" class="icon-btn">← Back</button>
+                    <div class="progress-container">
+                        <div class="progress-text">Progress: <span id="progress-count">0</span>/5</div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-container">
+                    <h2 id="problem-text" class="problem-text">5 + 3 = ?</h2>
+                    <input type="number" id="answer-input" class="answer-input" placeholder="Your answer">
+                    <button id="submit-btn" class="primary-btn">Submit Answer</button>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="vehicle-preview-container">
+                    <h3>Your Vehicle in Progress</h3>
+                    <div id="vehicle-preview" class="vehicle-preview">
+                        <svg id="vehicle-svg" width="300" height="150" viewBox="0 0 300 150">
+                            <!-- Vehicle will be drawn here -->
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customization Modal -->
+        <div id="customization-modal" class="modal">
+            <div class="modal-content">
+                <h2 id="custom-title">Great job! 🎉</h2>
+                <p id="custom-question">What color should your vehicle be?</p>
+                <div id="custom-options" class="custom-options">
+                    <!-- Options will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Garage Screen -->
+        <div id="garage-screen" class="screen">
+            <div class="container">
+                <div class="header-bar">
+                    <button id="garage-back-btn" class="icon-btn">← Back</button>
+                    <h1>🏠 Your Garage</h1>
+                </div>
+
+                <div id="garage-grid" class="garage-grid">
+                    <!-- Vehicles will be displayed here -->
+                </div>
+
+                <div id="empty-garage" class="empty-state">
+                    <p>Your garage is empty! Build your first vehicle by solving math problems.</p>
+                    <button id="start-building-btn" class="primary-btn">Start Building</button>
+                </div>
+
+                <button id="race-btn" class="primary-btn race-btn" style="display: none;">🏁 Start Race</button>
+            </div>
+        </div>
+
+        <!-- Race Screen -->
+        <div id="race-screen" class="screen">
+            <div class="container">
+                <div class="header-bar">
+                    <button id="race-back-btn" class="icon-btn">← Back to Garage</button>
+                    <h1>🏁 Race Time!</h1>
+                </div>
+
+                <div id="race-track" class="race-track">
+                    <!-- Race lanes will be created here -->
+                </div>
+
+                <div id="race-results" class="race-results" style="display: none;">
+                    <h2>🏆 Race Results</h2>
+                    <div id="results-list"></div>
+                    <button id="race-again-btn" class="primary-btn">Race Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Modal -->
+        <div id="celebration-modal" class="modal">
+            <div class="modal-content celebration">
+                <h2>🎉 Amazing Work! 🎉</h2>
+                <p>You've completed your vehicle!</p>
+                <div id="completed-vehicle" class="completed-vehicle-preview"></div>
+                <button id="add-to-garage-btn" class="primary-btn">Add to Garage</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mathGenerator.js"></script>
+    <script src="js/vehicleStorage.js"></script>
+    <script src="js/vehicleRenderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
